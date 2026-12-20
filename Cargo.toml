@@ -1,0 +1,19 @@
+[package]
+name = "sendtome"
+version = "0.1.0"
+edition = "2021"
+authors = ["Muisnow <me@muisnowdevs.one>"]
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+getrandom = { version = "0.2", features = ["js"] }
+jsonwebtoken = { version = "11.1.0", features = ["rust_crypto"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+worker = "0.8"
+
+[profile.release]
+lto = true
+codegen-units = 1

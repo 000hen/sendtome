@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">Send To Me</string>
+    <string name="channel_id">messages</string>
+    <string name="channel_name">Messages</string>
+    <string name="status_subscribing">Registering…</string>
+    <string name="status_subscribed">Registered. Messages will arrive here.</string>
+    <string name="status_failed">Registration failed. Reopen the app to retry.</string>
+</resources>

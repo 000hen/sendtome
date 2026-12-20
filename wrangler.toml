@@ -1,0 +1,25 @@
+name = "sendtome"
+main = "build/index.js"
+compatibility_date = "2026-09-26"
+
+[build]
+command = "cd web && pnpm install --frozen-lockfile && pnpm build && cd .. && cargo install -q \"worker-build@^0.8\" && worker-build --release --panic-unwind"
+
+[assets]
+directory = "./web/dist"
+
+[vars]
+GCP_PROJECT_ID = "sendtome-fc6cd"
+FCM_TOPIC = "message"
+
+[secrets]
+required = ["GCP_CLIENT_EMAIL", "GCP_CLIENT_KEY"]
+
+[[routes]]
+pattern = "send.muisnow.dev"
+custom_domain = true
+
+[[ratelimits]]
+name = "GLOBAL_RATE_LIMIT"
+namespace_id = "52163411"
+simple = { limit = 20, period = 60 }
