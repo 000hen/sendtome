@@ -5,4 +5,9 @@
     <string name="status_subscribing">Registering…</string>
     <string name="status_subscribed">Registered. Messages will arrive here.</string>
     <string name="status_failed">Registration failed. Reopen the app to retry.</string>
+    <string name="empty">No messages yet</string>
+    <string name="copy">Copy</string>
+    <string name="copied">Copied</string>
+    <string name="delete">Delete</string>
+    <string name="delete_confirm">Delete this message?</string>
 </resources>

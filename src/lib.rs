@@ -84,7 +84,8 @@ async fn send_to_fcm(env: &Env, title: &str, content: &str) -> Result<()> {
     let body = json!({
         "message": {
             "topic": topic,
-            "notification": { "title": title, "body": content },
+            "data": { "title": title, "body": content },
+            "android": { "priority": "HIGH" },
         }
     });
     let url = format!("https://fcm.googleapis.com/v1/projects/{project_id}/messages:send");
