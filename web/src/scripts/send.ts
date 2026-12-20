@@ -67,21 +67,70 @@ const rect = (box: DOMRect, x = box.left, y = box.top) => ({
 });
 
 const FLIGHT_EASE = "cubic-bezier(0.65, 0, 0.35, 1)";
+const FLIGHT_DURATION = 1100;
+const CROSSFADE_DURATION = 300;
 
-const EXIT_TRANSFORMS = {
-    error: "translateY(170px) rotate(8deg)",
-    "rate-limited": "translateY(-150px) scale(1.06) rotate(-4deg)",
+const EXITS = {
+    error: {
+        offsetY: 90,
+        wobble: "rotate(6deg)",
+        duration: 450,
+        easing: "cubic-bezier(0.4, 0, 0.6, 1)",
+    },
+    "rate-limited": {
+        offsetY: undefined,
+        wobble: "scale(1.06) rotate(-4deg)",
+        duration: 400,
+        easing: "cubic-bezier(0.2, 0.9, 0.4, 1)",
+    },
+};
+
+const CONTENT_FADE_IN = [
+    { opacity: 0, offset: 0 },
+    { opacity: 0, offset: 0.15 },
+    { opacity: 1, offset: 0.35 },
+];
+
+const flightPoints = () => {
+    const card = form.getBoundingClientRect();
+    const slot = notification.getBoundingClientRect();
+    const phoneTop = notification
+        .closest(".phone")!
+        .getBoundingClientRect().top;
+
+    return {
+        card: { ...rect(card), borderRadius: "1.5rem" },
+        folded: {
+            ...rect(
+                slot,
+                card.left + (card.width - slot.width) / 2,
+                card.top + (card.height - slot.height) / 2,
+            ),
+            borderRadius: "2rem",
+        },
+        above: {
+            ...rect(slot, slot.left, phoneTop - slot.height - 24),
+            borderRadius: "2rem",
+        },
+        slot: { ...rect(slot), borderRadius: "2rem" },
+        slotBox: slot,
+    };
 };
 
 const startFlight = () => {
-    flyer.replaceChildren(notificationContent.cloneNode(true));
+    const content = notificationContent.cloneNode(true) as HTMLElement;
+    content.style.width = `${notificationContent.offsetWidth}px`;
+    flyer.replaceChildren(content);
     app.toggleAttribute("data-flying", true);
-    return flyer.firstElementChild as HTMLElement;
+    return content;
 };
 
 const endFlight = () => {
     app.toggleAttribute("data-flying", false);
-    for (const animation of flyer.getAnimations({ subtree: true })) {
+    for (const animation of [
+        ...flyer.getAnimations({ subtree: true }),
+        ...form.getAnimations(),
+    ]) {
         animation.cancel();
     }
     flyer.removeAttribute("style");
@@ -93,44 +142,20 @@ const flyIntoPhone = async () => {
         return;
     }
 
-    const from = form.getBoundingClientRect();
-    const to = notification.getBoundingClientRect();
-    const phoneTop = notification
-        .closest(".phone")!
-        .getBoundingClientRect().top;
-
+    const { card, folded, above, slot } = flightPoints();
     const content = startFlight();
+    const timing = { duration: FLIGHT_DURATION, fill: "forwards" } as const;
 
     const flight = flyer.animate(
         [
-            { ...rect(from), borderRadius: "1.5rem", offset: 0 },
-            {
-                ...rect(
-                    to,
-                    from.left + (from.width - to.width) / 2,
-                    from.top + (from.height - to.height) / 2,
-                ),
-                borderRadius: "2rem",
-                offset: 0.35,
-            },
-            {
-                ...rect(to, to.left, phoneTop - to.height - 24),
-                borderRadius: "2rem",
-                offset: 0.75,
-            },
-            { ...rect(to), borderRadius: "2rem", offset: 1 },
+            { ...card, offset: 0 },
+            { ...folded, offset: 0.35 },
+            { ...above, offset: 0.75 },
+            { ...slot, offset: 1 },
         ],
-        { duration: 1100, easing: FLIGHT_EASE, fill: "forwards" },
+        { ...timing, easing: FLIGHT_EASE },
     );
-
-    content.animate(
-        [
-            { opacity: 0, offset: 0 },
-            { opacity: 0, offset: 0.15 },
-            { opacity: 1, offset: 0.35 },
-        ],
-        { duration: 1100, fill: "forwards" },
-    );
+    content.animate(CONTENT_FADE_IN, timing);
 
     await flight.finished;
     endFlight();
@@ -144,9 +169,9 @@ const flyBack = async (failure: "error" | "rate-limited") => {
         return;
     }
 
-    const from = notification.getBoundingClientRect();
+    const { card, folded, above, slot, slotBox } = flightPoints();
     const content = startFlight();
-    Object.assign(flyer.style, rect(from));
+    Object.assign(flyer.style, slot);
     setState(failure);
 
     await flyer.animate(
@@ -159,49 +184,50 @@ const flyBack = async (failure: "error" | "rate-limited") => {
         { duration: 120, iterations: 6, easing: "ease-in-out" },
     ).finished;
 
-    const exit = EXIT_TRANSFORMS[failure];
-
-    await flyer.animate(
-        failure === "error"
-            ? [{ transform: "none" }, { transform: exit }]
-            : [
-                  { transform: "none" },
-                  {
-                      transform: "translateY(-120px) scale(1.1) rotate(-5deg)",
-                      offset: 0.6,
-                  },
-                  { transform: exit },
-              ],
-        {
-            duration: failure === "error" ? 450 : 380,
-            easing:
-                failure === "error"
-                    ? "cubic-bezier(0.55, 0, 1, 0.45)"
-                    : "cubic-bezier(0.16, 1, 0.3, 1)",
-            fill: "forwards",
-        },
-    ).finished;
-
-    const to = form.getBoundingClientRect();
-    const duration = 850;
-
-    content.animate(
-        [
-            { opacity: 1, offset: 0 },
-            { opacity: 1, offset: 0.55 },
-            { opacity: 0, offset: 0.85 },
-        ],
-        { duration, fill: "forwards" },
-    );
+    const exit = EXITS[failure];
+    const exitPoint =
+        exit.offsetY === undefined
+            ? above
+            : {
+                  ...slot,
+                  ...rect(slotBox, slotBox.left, slotBox.top + exit.offsetY),
+              };
 
     await flyer.animate(
         [
-            { ...rect(from), transform: exit, borderRadius: "2rem" },
-            { ...rect(to), transform: "none", borderRadius: "1.5rem" },
+            { ...slot, transform: "none" },
+            { ...exitPoint, transform: exit.wobble },
         ],
-        { duration, easing: FLIGHT_EASE, fill: "forwards" },
+        { duration: exit.duration, easing: exit.easing, fill: "forwards" },
     ).finished;
 
+    const path = [
+        { ...card, offset: 0 },
+        { ...folded, offset: 0.4 },
+        { ...exitPoint, offset: 1 },
+    ];
+    const reverse = {
+        duration: FLIGHT_DURATION,
+        direction: "reverse",
+        fill: "forwards",
+    } as const;
+    const crossfade = {
+        duration: CROSSFADE_DURATION,
+        delay: FLIGHT_DURATION - CROSSFADE_DURATION,
+        fill: "forwards",
+    } as const;
+
+    const flight = flyer.animate(path, { ...reverse, easing: FLIGHT_EASE });
+    flyer.animate([{ transform: exit.wobble }, { transform: "none" }], {
+        duration: FLIGHT_DURATION * 0.4,
+        easing: FLIGHT_EASE,
+        fill: "forwards",
+    });
+    content.animate(CONTENT_FADE_IN, reverse);
+    flyer.animate([{ opacity: 1 }, { opacity: 0 }], crossfade);
+    form.animate([{ opacity: 0 }, { opacity: 1 }], crossfade);
+
+    await flight.finished;
     endFlight();
 };
 
