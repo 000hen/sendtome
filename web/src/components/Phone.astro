@@ -1,5 +1,18 @@
+---
+import { BatteryFull, Signal, Wifi } from "@lucide/astro";
+---
+
 <div class="phone">
     <div class="phone-body">
+        <div class="status-bar" aria-hidden="true">
+            <time id="phone-clock">9:41</time>
+            <div class="status-icons">
+                <Signal size={14} stroke-width={2.5} />
+                <Wifi size={14} stroke-width={2.5} />
+                <BatteryFull size={18} stroke-width={2} />
+            </div>
+        </div>
+
         <div class="phone-screen">
             <slot />
         </div>
@@ -13,6 +26,19 @@
 
     <div class="phone-fade"></div>
 </div>
+
+<script>
+    const clock = document.getElementById("phone-clock")!;
+    const tick = () => {
+        clock.textContent = new Date().toLocaleTimeString([], {
+            hour: "numeric",
+            minute: "2-digit",
+            hourCycle: "h23",
+        });
+    };
+    tick();
+    setInterval(tick, 15_000);
+</script>
 
 <style>
     .phone {
@@ -38,9 +64,26 @@
         box-shadow: var(--shadow-2xl);
     }
 
+    .status-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0.875rem 1.75rem 0;
+        font-size: 0.8125rem;
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+        color: var(--neutral-500);
+    }
+
+    .status-icons {
+        display: flex;
+        align-items: center;
+        gap: 0.3125rem;
+    }
+
     .phone-screen {
         position: absolute;
-        inset: 1rem 1rem auto;
+        inset: 2.75rem 1rem auto;
         z-index: 20;
     }
 
