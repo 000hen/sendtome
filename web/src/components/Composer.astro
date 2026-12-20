@@ -1,0 +1,149 @@
+---
+import { Send } from "@lucide/astro";
+---
+
+<section>
+    <p class="eyebrow">Send me a message</p>
+    <h2 class="headline">Say something.</h2>
+
+    <form id="composer-form" class="card">
+        <label class="handle-field">
+            <span class="at">@</span>
+            <input
+                id="handle"
+                maxlength="30"
+                placeholder="handle"
+                aria-label="Your handle"
+                autocomplete="username"
+                spellcheck="false"
+            />
+        </label>
+
+        <textarea
+            id="message"
+            rows="5"
+            maxlength="1000"
+            placeholder="Type your message..."></textarea>
+
+        <div class="actions">
+            <button id="retry" type="button" class="retry">Try again</button>
+
+            <button id="submit" type="submit" class="submit" disabled>
+                Send
+                <Send />
+            </button>
+        </div>
+    </form>
+</section>
+
+<style>
+    .eyebrow {
+        margin-bottom: 0.5rem;
+        font-size: 0.875rem;
+        line-height: 1.25rem;
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--neutral-400);
+    }
+
+    .card {
+        margin-top: 2rem;
+        border: 1px solid var(--neutral-200);
+        border-radius: 1.5rem;
+        background: white;
+        padding: 0.5rem;
+        box-shadow: var(--shadow-sm);
+    }
+
+    :global([data-state="sending"]) .card,
+    :global([data-state="success"]) .card,
+    :global([data-flying]) .card {
+        pointer-events: none;
+        opacity: 0;
+    }
+
+    .handle-field {
+        display: flex;
+        align-items: center;
+        border-bottom: 1px solid var(--neutral-100);
+        padding: 1rem 1.25rem;
+    }
+
+    .at {
+        color: var(--neutral-400);
+    }
+
+    input,
+    textarea {
+        width: 100%;
+        outline: none;
+        color: var(--neutral-900);
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+        color: var(--neutral-300);
+    }
+
+    input {
+        padding-left: 0.125rem;
+    }
+
+    textarea {
+        display: block;
+        resize: none;
+        padding: 1.25rem;
+        font-size: 1.125rem;
+        line-height: 1.75rem;
+    }
+
+    .actions {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0.5rem;
+    }
+
+    .retry {
+        display: none;
+        padding: 0 0.75rem;
+        font-size: 0.875rem;
+        line-height: 1.25rem;
+        color: var(--neutral-400);
+        transition: color 150ms var(--ease-in-out);
+    }
+
+    .retry:hover {
+        color: var(--neutral-800);
+    }
+
+    :global([data-state="error"]) .retry,
+    :global([data-state="rate-limited"]) .retry {
+        display: block;
+    }
+
+    .submit {
+        margin-left: auto;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        border-radius: 9999px;
+        background: var(--neutral-950);
+        padding: 0.75rem 1.5rem;
+        font-size: 0.875rem;
+        line-height: 1.25rem;
+        font-weight: 500;
+        color: white;
+        transition: background-color 150ms var(--ease-in-out);
+    }
+
+    .submit:hover {
+        background: var(--neutral-800);
+    }
+
+    .submit:disabled {
+        cursor: not-allowed;
+        opacity: 0.4;
+    }
+</style>

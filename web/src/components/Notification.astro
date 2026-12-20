@@ -1,0 +1,105 @@
+<div id="notification" class="bubble notification">
+    <div id="notification-content">
+        <div class="header">
+            <div class="app-badge">M</div>
+            <p id="notification-title" class="title"></p>
+            <span class="spinner"></span>
+            <p class="time">now</p>
+        </div>
+        <p id="notification-message" class="message"></p>
+    </div>
+</div>
+
+<style>
+    .notification {
+        display: none;
+    }
+
+    :global([data-state="sending"]) .notification,
+    :global([data-state="success"]) .notification {
+        display: block;
+    }
+
+    :global([data-flying]) .notification {
+        visibility: hidden;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        :global([data-state="success"]) .notification {
+            animation: notification-arrive 450ms
+                cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+    }
+
+    .header {
+        margin-bottom: 0.75rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .app-badge {
+        display: flex;
+        width: 2rem;
+        height: 2rem;
+        flex-shrink: 0;
+        align-items: center;
+        justify-content: center;
+        border-radius: 0.75rem;
+        background: var(--neutral-950);
+        font-size: 0.75rem;
+        line-height: 1rem;
+        font-weight: 700;
+        color: white;
+    }
+
+    .title {
+        min-width: 0;
+        flex: 1;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        font-size: 0.75rem;
+        line-height: 1rem;
+        font-weight: 600;
+        color: var(--neutral-900);
+    }
+
+    :global([data-state="sending"]) .title {
+        color: var(--neutral-400);
+    }
+
+    .time {
+        font-size: 10px;
+        color: var(--neutral-400);
+    }
+
+    .spinner {
+        display: none;
+        width: 0.75rem;
+        height: 0.75rem;
+        border: 2px solid var(--neutral-200);
+        border-top-color: var(--neutral-950);
+        border-radius: 9999px;
+        animation: spin 1s linear infinite;
+    }
+
+    :global([data-state="sending"]) .time {
+        display: none;
+    }
+
+    :global([data-state="sending"]) .spinner {
+        display: block;
+    }
+
+    .message {
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 3;
+        line-clamp: 3;
+        overflow: hidden;
+        font-size: 0.875rem;
+        line-height: 1.25rem;
+        color: var(--neutral-700);
+    }
+</style>

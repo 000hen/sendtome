@@ -1,0 +1,72 @@
+---
+import { X } from "@lucide/astro";
+---
+
+<div class="error">
+    <div class="dialog" role="alert">
+        <div class="icon"><X /></div>
+        <h3 class="title">Oops, that didn't make it.</h3>
+        <p class="text">
+            Looks like I couldn't receive your message. Mind trying again?
+        </p>
+    </div>
+</div>
+
+<style>
+    .error {
+        display: none;
+    }
+
+    :global([data-state="error"]) .error {
+        position: absolute;
+        inset: 0 0 auto;
+        height: 340px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0 0.25rem;
+    }
+
+    .dialog {
+        width: 100%;
+        border-radius: 28px;
+        background: rgb(255 255 255 / 0.9);
+        padding: 1.75rem 1.25rem;
+        text-align: center;
+        box-shadow: var(--shadow-2xl);
+        backdrop-filter: blur(24px);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        .dialog {
+            animation: dialog-in 500ms cubic-bezier(0.16, 1, 0.3, 1) 700ms both;
+        }
+    }
+
+    .icon {
+        margin: 0 auto 1.25rem;
+        display: flex;
+        width: 4rem;
+        height: 4rem;
+        align-items: center;
+        justify-content: center;
+        border-radius: 9999px;
+        background: var(--red-50);
+        color: var(--red-400);
+    }
+
+    .title {
+        font-size: 1.125rem;
+        line-height: 1.75rem;
+        font-weight: 600;
+        letter-spacing: -0.025em;
+        color: var(--neutral-950);
+    }
+
+    .text {
+        margin-top: 0.5rem;
+        font-size: 0.875rem;
+        line-height: 1.25rem;
+        color: var(--neutral-500);
+    }
+</style>

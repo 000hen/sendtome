@@ -9,7 +9,7 @@ A small web page lets anyone write a message (with an optional handle). A Cloudf
 | Path       | What                                                                 |
 | ---------- | -------------------------------------------------------------------- |
 | `src/`     | Cloudflare Worker in Rust — `POST /api/messages` → FCM               |
-| `web/`     | Frontend (React + Vite), served as Worker static assets              |
+| `web/`     | Frontend (static Astro), served as Worker static assets              |
 | `android/` | Android app that subscribes to the FCM topic and shows notifications |
 
 ## API

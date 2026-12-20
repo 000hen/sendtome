@@ -1,0 +1,69 @@
+<div class="phone">
+    <div class="phone-body">
+        <div class="phone-screen">
+            <slot />
+        </div>
+
+        <div class="app-icons">
+            <div></div>
+            <div></div>
+            <div></div>
+        </div>
+    </div>
+
+    <div class="phone-fade"></div>
+</div>
+
+<style>
+    .phone {
+        position: relative;
+        height: 380px;
+        width: 280px;
+        overflow: hidden;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        :global([data-state="rate-limited"]) .phone {
+            animation: phone-shake 120ms ease-in-out 6;
+        }
+    }
+
+    .phone-body {
+        position: absolute;
+        inset: 0 0 auto;
+        height: 520px;
+        border: 6px solid var(--neutral-900);
+        border-radius: 48px;
+        background: var(--neutral-50);
+        box-shadow: var(--shadow-2xl);
+    }
+
+    .phone-screen {
+        position: absolute;
+        inset: 1rem 1rem auto;
+        z-index: 20;
+    }
+
+    .app-icons {
+        display: flex;
+        justify-content: center;
+        gap: 1.25rem;
+        padding-top: 8rem;
+    }
+
+    .app-icons div {
+        width: 3rem;
+        height: 3rem;
+        border: 2px solid var(--neutral-300);
+        border-radius: 0.75rem;
+    }
+
+    .phone-fade {
+        pointer-events: none;
+        position: absolute;
+        inset: auto 0 0;
+        z-index: 30;
+        height: 8rem;
+        background: linear-gradient(to bottom, transparent, var(--neutral-50));
+    }
+</style>

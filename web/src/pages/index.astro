@@ -1,0 +1,76 @@
+---
+import Composer from "../components/Composer.astro";
+import ErrorDialog from "../components/ErrorDialog.astro";
+import FamousState from "../components/FamousState.astro";
+import Notification from "../components/Notification.astro";
+import Phone from "../components/Phone.astro";
+import Received from "../components/Received.astro";
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout title="Send me a message">
+    <main id="app" data-state="idle">
+        <div class="layout">
+            <Composer />
+
+            <section class="stage">
+                <Phone>
+                    <Notification />
+                    <FamousState />
+                    <ErrorDialog />
+                </Phone>
+            </section>
+        </div>
+
+        <div id="flyer" class="bubble flyer" aria-hidden="true"></div>
+
+        <Received />
+    </main>
+</Layout>
+
+<script>
+    import "../scripts/send.ts";
+</script>
+
+<style>
+    main {
+        display: flex;
+        min-height: 100vh;
+        align-items: center;
+        justify-content: center;
+        background: var(--neutral-50);
+        padding: 1.5rem;
+    }
+
+    .layout {
+        display: grid;
+        width: 100%;
+        max-width: 64rem;
+        align-items: center;
+        gap: 3rem;
+    }
+
+    @media (min-width: 48rem) {
+        .layout {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    .stage {
+        display: flex;
+        min-height: 520px;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .flyer {
+        position: fixed;
+        z-index: 40;
+        display: none;
+        pointer-events: none;
+    }
+
+    [data-flying] .flyer {
+        display: block;
+    }
+</style>

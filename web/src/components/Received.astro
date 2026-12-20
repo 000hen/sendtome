@@ -1,0 +1,87 @@
+---
+import { Check } from "@lucide/astro";
+---
+
+<div class="received">
+    <div class="content">
+        <div class="check"><Check /></div>
+        <p id="received-date" class="date"></p>
+        <h2 class="headline">Got it!</h2>
+        <p class="text">Your message made it to my phone.</p>
+        <button id="reset" type="button" class="reset">Send another</button>
+    </div>
+</div>
+
+<style>
+    .received {
+        pointer-events: none;
+        position: fixed;
+        inset: 0;
+        z-index: 50;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 1.5rem;
+        background: var(--neutral-50);
+        text-align: center;
+        opacity: 0;
+        transition: opacity 700ms var(--ease-out);
+    }
+
+    .content {
+        transform: translateY(1.5rem) scale(0.95);
+        transition: transform 1000ms var(--ease-out);
+    }
+
+    :global([data-received]) .received {
+        pointer-events: auto;
+        opacity: 1;
+    }
+
+    :global([data-received]) .content {
+        transform: none;
+    }
+
+    .check {
+        margin: 0 auto 1.5rem;
+        display: flex;
+        width: 3.5rem;
+        height: 3.5rem;
+        align-items: center;
+        justify-content: center;
+        border-radius: 9999px;
+        background: var(--neutral-950);
+        color: white;
+    }
+
+    .date {
+        margin-bottom: 0.5rem;
+        font-size: 0.875rem;
+        line-height: 1.25rem;
+        font-weight: 500;
+        color: var(--neutral-400);
+    }
+
+    .text {
+        margin: 1rem auto 0;
+        max-width: 20rem;
+        line-height: 1.625;
+        color: var(--neutral-500);
+    }
+
+    .reset {
+        margin-top: 2rem;
+        font-size: 0.875rem;
+        line-height: 1.25rem;
+        font-weight: 500;
+        color: var(--neutral-500);
+        text-decoration: underline;
+        text-decoration-color: var(--neutral-300);
+        text-underline-offset: 4px;
+        transition: color 150ms var(--ease-in-out);
+    }
+
+    .reset:hover {
+        color: var(--neutral-950);
+    }
+</style>

@@ -1,0 +1,177 @@
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: 0 solid;
+}
+
+html {
+    line-height: 1.5;
+    font-family:
+        ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji",
+        "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+    -webkit-text-size-adjust: 100%;
+}
+
+button,
+input,
+textarea {
+    font: inherit;
+    color: inherit;
+    background-color: transparent;
+}
+
+button:not(:disabled) {
+    cursor: pointer;
+}
+
+svg {
+    display: block;
+}
+
+:root {
+    --neutral-50: oklch(98.5% 0 0);
+    --neutral-100: oklch(97% 0 0);
+    --neutral-200: oklch(92.2% 0 0);
+    --neutral-300: oklch(87% 0 0);
+    --neutral-400: oklch(70.8% 0 0);
+    --neutral-500: oklch(55.6% 0 0);
+    --neutral-700: oklch(37.1% 0 0);
+    --neutral-800: oklch(26.9% 0 0);
+    --neutral-900: oklch(20.5% 0 0);
+    --neutral-950: oklch(14.5% 0 0);
+    --amber-50: oklch(98.7% 0.022 95.277);
+    --amber-400: oklch(82.8% 0.189 84.429);
+    --amber-500: oklch(76.9% 0.188 70.08);
+    --rose-400: oklch(71.2% 0.194 13.428);
+    --sky-400: oklch(74.6% 0.16 232.661);
+    --emerald-400: oklch(76.5% 0.177 163.223);
+    --red-50: oklch(97.1% 0.013 17.38);
+    --red-400: oklch(70.4% 0.191 22.216);
+
+    --shadow-sm: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+    --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+    --shadow-2xl: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+
+    --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+    --ease-out: cubic-bezier(0, 0, 0.2, 1);
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes notification-in {
+    from {
+        opacity: 0;
+        transform: translateY(-16px) scale(0.96);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes dialog-in {
+    from {
+        opacity: 0;
+        transform: scale(0.9) translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+@keyframes flood-in {
+    from {
+        opacity: 0;
+        transform: translateY(-24px) scale(0.9);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes phone-shake {
+    0%,
+    100% {
+        transform: translateX(0) rotate(0);
+    }
+
+    25% {
+        transform: translateX(-4px) rotate(-1.5deg);
+    }
+
+    75% {
+        transform: translateX(4px) rotate(1.5deg);
+    }
+}
+
+@keyframes famous-in {
+    from {
+        opacity: 0;
+        transform: scale(0.6) rotate(-4deg);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1) rotate(0);
+    }
+}
+
+@keyframes confetti {
+    0% {
+        opacity: 0;
+        transform: translate(0, 0) rotate(0) scale(1);
+    }
+
+    10% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+        transform: translate(var(--x), var(--y)) rotate(320deg) scale(0.6);
+    }
+}
+
+@keyframes notification-arrive {
+    0% {
+        transform: scale(1);
+    }
+
+    40% {
+        transform: scale(1.04);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+.bubble {
+    overflow: hidden;
+    border: 1px solid var(--neutral-200);
+    border-radius: 2rem;
+    background: white;
+    padding: 1rem;
+    box-shadow: var(--shadow-lg);
+}
+
+.headline {
+    font-size: 2.25rem;
+    line-height: 2.5rem;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    color: var(--neutral-950);
+}
